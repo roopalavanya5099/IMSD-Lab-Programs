@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Looping Through Object</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    h2 {
+      color: #2c3e50;
+    }
+    pre {
+      background-color: #f4f4f4;
+      padding: 10px;
+      border-left: 4px solid #3498db;
+    }
+  </style>
+</head>
+<body>
+  <h1>Working with for-in, forEach, and for-of Loops</h1>
+
+  <h2>Using for-in loop</h2>
+  <pre id="forInOutput"></pre>
+
+  <h2>Using forEach loop</h2>
+  <pre id="forEachOutput"></pre>
+
+  <h2>Using for-of loop</h2>
+  <pre id="forOfOutput"></pre>
+
+  <script>
+    const student = {
+      name: "Lavanya",
+      age: 19,
+      course: "Computer Science",
+      gpa: 9.1
+    };
+
+    // for-in loop
+    let forInText = "";
+    for (let key in student) {
+      forInText += `${key}: ${student[key]}\n`;
+    }
+    document.getElementById("forInOutput").textContent = forInText;
+
+    // forEach loop
+    let forEachText = "";
+    Object.entries(student).forEach(([key, value]) => {
+      forEachText += `${key}: ${value}\n`;
+    });
+    document.getElementById("forEachOutput").textContent = forEachText;
+
+    // for-of loop
+    let forOfText = "";
+    for (let [key, value] of Object.entries(student)) {
+      forOfText += `${key}: ${value}\n`;
+    }
+    document.getElementById("forOfOutput").textContent = forOfText;
+  </script>
+</body>
+</html>
